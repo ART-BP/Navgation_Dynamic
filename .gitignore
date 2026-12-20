@@ -1,0 +1,57 @@
+# ROS / colcon workspaces and recordings
+build/
+install/
+log/
+devel/
+.colcon/
+.ros/
+.gazebo/
+rosbag2_*/
+*.bag
+*.bag.active
+*.db3
+*.mcap
+
+# CMake and native build products
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.a
+*.so
+*.so.*
+
+# Python environments, packages and test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime and experiment logs. Keep model weights, maps and simulation previews.
+*.log
+events.out.tfevents.*
+wandb/
+
+# Machine-local settings and credentials
+/.aws/
+/.codex/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

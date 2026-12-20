@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+
+  <model name="rect_omni">
+
+    <static>false</static>
+
+    <link name="base_link">
+
+      <inertial>
+        <pose>0 0 0.15 0 0 0</pose>
+        <mass>30.0</mass>
+
+        <inertia>
+          <ixx>0.85</ixx>
+          <iyy>1.825</iyy>
+          <izz>2.225</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="base_collision">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.8 0.5 0.3</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="base_visual">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.8 0.5 0.3</size>
+          </box>
+        </geometry>
+
+        <material>
+          <ambient>0.1 0.3 0.9 1</ambient>
+          <diffuse>0.1 0.3 0.9 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+
+    <plugin
+      name="planar_controller"
+      filename="libgazebo_ros_planar_move.so">
+
+      <ros>
+        <remapping>cmd_vel:=/sim/cmd_vel</remapping>
+        <remapping>odom:=/odom</remapping>
+      </ros>
+
+      <update_rate>50</update_rate>
+      <publish_rate>20</publish_rate>
+
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+
+    </plugin>
+
+  </model>
+
+</sdf>
